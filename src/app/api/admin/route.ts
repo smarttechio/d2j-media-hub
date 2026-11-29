@@ -125,6 +125,16 @@ const NO_CACHE_HEADERS = {
   Expires: '0',
 };
 
+function normalizeSlugMatch(s: string): string {
+  return decodeURIComponent(String(s || ''))
+    .trim()
+    .toLowerCase()
+    .replace(/-\d{4}$/, '')
+    .replace(/da-wah/g, 'dawah')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export async function GET(req: NextRequest) {
   const isPublicRead = req.nextUrl.searchParams.get('public') === '1';
   if (isPublicRead) {
@@ -136,15 +146,16 @@ export async function GET(req: NextRequest) {
       .filter((a) => a.status === 'Published' && a.verification !== 'D' && !allDelIds.has(a.id))
       .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
     const slug = req.nextUrl.searchParams.get('slug');
-    const normalizeSlug = (s: string) =>
-      s
-        .toLowerCase()
-        .replace(/-\d{4}$/, '')
-        .replace(/da-wah/g, 'dawah');
-    const targetNorm = slug ? normalizeSlug(slug) : '';
+    const targetNorm = slug ? normalizeSlugMatch(slug) : '';
     const matchedArticle = slug
       ? publishedArticles.find(
-          (a) => a.slug === slug || normalizeSlug(a.slug) === targetNorm
+          (a) =>
+            a.slug === slug ||
+            a.id === slug ||
+            normalizeSlugMatch(a.slug) === targetNorm ||
+            (targetNorm.length >= 24 &&
+              (normalizeSlugMatch(a.slug).startsWith(targetNorm) ||
+                targetNorm.startsWith(normalizeSlugMatch(a.slug))))
         ) || null
       : null;
     const approvedComments = (db.comments || []).filter((c) => c.status === 'Approved');
@@ -424,6 +435,43 @@ export async function POST(req: NextRequest) {
         {
           ok: true,
           comments: filteredComments,
+        },
+        { headers: NO_CACHE_HEADERS }
+      );
+    }
+
+    // 0E. PUBLIC SYNC OF SAVED ARTICLES (allows public pages to re-hydrate cold serverless instances without 401)
+    if (action === 'sync_public_articles') {
+      const incomingSaved = Array.isArray(payload?.savedArticles)
+        ? (payload.savedArticles as Article[])
+        : [];
+      const delSet = new Set(db.deletedArticleIds || []);
+      let changed = false;
+
+      for (const art of incomingSaved) {
+        if (!art || !art.id || !art.slug || !art.title) continue;
+        if (art.status !== 'Published' || art.verification === 'D') continue;
+        if (delSet.has(art.id)) continue;
+        const exists = db.articles.some((a) => a.id === art.id || a.slug === art.slug);
+        if (!exists) {
+          db.articles.unshift(art);
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        await writeDbAsync(db);
+        invalidatePublicCache();
+      }
+
+      const publishedArticles = db.articles
+        .filter((a) => a.status === 'Published' && a.verification !== 'D' && !delSet.has(a.id))
+        .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+
+      return NextResponse.json(
+        {
+          ok: true,
+          articles: publishedArticles,
         },
         { headers: NO_CACHE_HEADERS }
       );

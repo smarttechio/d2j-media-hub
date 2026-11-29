@@ -238,8 +238,8 @@ export async function POST(req: NextRequest) {
         }
       }
 
-      // Throttle cloud persistence on high-frequency view beacons to at most once every 20s
-      if (dirty && Date.now() - lastCloudFlushAt > 20000) {
+      // Only flush to cloud if this instance actually has the full article list or the matched article
+      if (dirty && articleId && updatedArticleViews !== undefined && Date.now() - lastCloudFlushAt > 20000) {
         lastCloudFlushAt = Date.now();
         await writeDbAsync(db);
       }

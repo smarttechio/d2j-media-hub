@@ -103,10 +103,9 @@ export function LiveHomeViewClient({
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              action: "sync_cms_snapshot",
+              action: "sync_public_articles",
               payload: {
                 savedArticles: snap.savedArticles || [],
-                deletedArticleIds: snap.deletedArticleIds || [],
               },
             }),
           });

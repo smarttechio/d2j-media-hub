@@ -230,75 +230,143 @@ export function LiveArticleViewClient({
 
   useEffect(() => {
     let cancelled = false;
+    const normSlug = (s: string) =>
+      decodeURIComponent(String(s || ""))
+        .trim()
+        .toLowerCase()
+        .replace(/-\d{4}$/, "")
+        .replace(/da-wah/g, "dawah")
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+    const targetNorm = normSlug(slug);
+    const matchesTargetSlug = (a: Article) => {
+      if (!a || !a.slug) return false;
+      if (a.slug === slug || a.id === slug) return true;
+      const cand = normSlug(a.slug);
+      if (cand === targetNorm) return true;
+      return (
+        targetNorm.length >= 24 &&
+        (cand.startsWith(targetNorm) || targetNorm.startsWith(cand))
+      );
+    };
 
     (async () => {
-      // 1. Check browser IndexedDB snapshot first (instant on the editor's own device)
-      if (typeof window !== "undefined" && "indexedDB" in window) {
+      let localFound = false;
+      let snapSaved: Article[] = [];
+
+      // 1. Check browser IndexedDB & localStorage snapshots first (instant on the editor's own device)
+      if (typeof window !== "undefined") {
         try {
-          const snap: { savedArticles?: Article[] } | null = await new Promise((resolve) => {
-            try {
-              const req = window.indexedDB.open("d2j_cms_idb_v1", 1);
-              req.onupgradeneeded = () => {
-                if (!req.result.objectStoreNames.contains("snapshots")) {
-                  req.result.createObjectStore("snapshots");
-                }
-              };
-              req.onsuccess = () => {
-                try {
-                  const tx = req.result.transaction("snapshots", "readonly");
-                  const getReq = tx.objectStore("snapshots").get("main");
-                  getReq.onsuccess = () => resolve(getReq.result || null);
-                  getReq.onerror = () => resolve(null);
-                } catch {
-                  resolve(null);
-                }
-              };
-              req.onerror = () => resolve(null);
-            } catch {
-              resolve(null);
+          if ("indexedDB" in window) {
+            const snap: { savedArticles?: Article[] } | null = await new Promise((resolve) => {
+              try {
+                const req = window.indexedDB.open("d2j_cms_idb_v1", 1);
+                req.onupgradeneeded = () => {
+                  if (!req.result.objectStoreNames.contains("snapshots")) {
+                    req.result.createObjectStore("snapshots");
+                  }
+                };
+                req.onsuccess = () => {
+                  try {
+                    const tx = req.result.transaction("snapshots", "readonly");
+                    const getReq = tx.objectStore("snapshots").get("main");
+                    getReq.onsuccess = () => resolve(getReq.result || null);
+                    getReq.onerror = () => resolve(null);
+                  } catch {
+                    resolve(null);
+                  }
+                };
+                req.onerror = () => resolve(null);
+              } catch {
+                resolve(null);
+              }
+            });
+            if (Array.isArray(snap?.savedArticles)) {
+              snapSaved = snap.savedArticles;
             }
-          });
-          const localMatch = snap?.savedArticles?.find((a) => a.slug === slug);
-          if (!cancelled && localMatch) {
-            setArticle(localMatch);
-            setLoadingLive(false);
           }
         } catch {
           // ignore
         }
-      }
 
-      // 2. Fetch live article & attached pictures from /api/admin?public=1
-      try {
-        const res = await fetch(
-          `/api/admin?public=1&slug=${encodeURIComponent(slug)}&t=${Date.now()}`,
-          {
-            cache: "no-store",
-          }
-        );
-        if (res.ok) {
-          const data = await res.json();
-          if (!cancelled && data.article) {
-            setArticle(data.article);
-            if (typeof data.article.views === "number") {
-              setLiveViews(data.article.views);
+        if (snapSaved.length === 0) {
+          try {
+            const raw = window.localStorage.getItem("d2j_cms_snapshot_v1");
+            if (raw) {
+              const parsed = JSON.parse(raw) as { savedArticles?: Article[] };
+              if (Array.isArray(parsed?.savedArticles)) {
+                snapSaved = parsed.savedArticles;
+              }
             }
-          }
-          if (!cancelled && data.settings && data.settings.showPublicArticleViews !== undefined) {
-            setShowPublicViews(Boolean(data.settings.showPublicArticleViews));
-          }
-          if (!cancelled && Array.isArray(data.comments)) {
-            setComments(data.comments);
-          }
-          if (!cancelled && Array.isArray(data.articles)) {
-            const rel = (data.articles as Article[])
-              .filter((a) => a.slug !== slug)
-              .slice(0, 3);
-            if (rel.length > 0) setRelated(rel);
+          } catch {
+            // ignore
           }
         }
+
+        const localMatch = snapSaved.find(matchesTargetSlug);
+        if (!cancelled && localMatch) {
+          localFound = true;
+          setArticle(localMatch);
+          setLoadingLive(false);
+          // Re-hydrate server in background if needed
+          fetch("/api/admin", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "sync_public_articles",
+              payload: { savedArticles: [localMatch] },
+            }),
+          }).catch(() => null);
+        }
+      }
+
+      // 2. Fetch live article & attached pictures from /api/admin?public=1 (retry up to 3 times if cold instance)
+      try {
+        for (let attempt = 0; attempt < 3; attempt++) {
+          if (cancelled) break;
+          const res = await fetch(
+            `/api/admin?public=1&slug=${encodeURIComponent(slug)}&t=${Date.now()}-${attempt}`,
+            {
+              cache: "no-store",
+            }
+          );
+          if (res.ok) {
+            const data = await res.json();
+            const foundArt: Article | null =
+              data.article ||
+              (Array.isArray(data.articles)
+                ? (data.articles as Article[]).find(matchesTargetSlug) || null
+                : null);
+
+            if (!cancelled && data.settings && data.settings.showPublicArticleViews !== undefined) {
+              setShowPublicViews(Boolean(data.settings.showPublicArticleViews));
+            }
+            if (!cancelled && Array.isArray(data.comments)) {
+              setComments(data.comments);
+            }
+            if (!cancelled && Array.isArray(data.articles)) {
+              const rel = (data.articles as Article[])
+                .filter((a) => !matchesTargetSlug(a))
+                .slice(0, 3);
+              if (rel.length > 0) setRelated(rel);
+            }
+
+            if (foundArt) {
+              if (!cancelled) {
+                setArticle(foundArt);
+                if (typeof foundArt.views === "number") {
+                  setLiveViews(foundArt.views);
+                }
+                setLoadingLive(false);
+              }
+              break;
+            }
+          }
+          if (localFound || initialArticle) break;
+          await new Promise((r) => setTimeout(r, 350));
+        }
       } catch {
-        // Keep initialArticle
+        // Keep initialArticle or localMatch
       } finally {
         if (!cancelled) setLoadingLive(false);
       }
@@ -307,7 +375,7 @@ export function LiveArticleViewClient({
     return () => {
       cancelled = true;
     };
-  }, [slug]);
+  }, [slug, initialArticle]);
 
   useEffect(() => {
     if (!article?.id || article.verification === "D") return;
