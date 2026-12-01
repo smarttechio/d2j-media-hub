@@ -4,6 +4,9 @@ export function getKvRestConfig(): { url: string; token: string } | null {
   const url = (
     process.env.KV_REST_API_URL ||
     process.env.UPSTASH_REDIS_REST_URL ||
+    process.env.VERCEL_KV_REST_API_URL ||
+    process.env.STORAGE_REST_API_URL ||
+    process.env.REDIS_REST_API_URL ||
     ""
   )
     .trim()
@@ -11,6 +14,9 @@ export function getKvRestConfig(): { url: string; token: string } | null {
   const token = (
     process.env.KV_REST_API_TOKEN ||
     process.env.UPSTASH_REDIS_REST_TOKEN ||
+    process.env.VERCEL_KV_REST_API_TOKEN ||
+    process.env.STORAGE_REST_API_TOKEN ||
+    process.env.REDIS_REST_API_TOKEN ||
     ""
   ).trim();
   if (!url || !token) return null;
@@ -30,6 +36,8 @@ export function getSupabaseConfig(): { url: string; serviceRoleKey: string } | n
     process.env.SUPABASE_SECRET_KEY ||
     process.env.SUPABASE_ANON_KEY ||
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
     ""
   ).trim();
 
@@ -41,6 +49,15 @@ export function getSupabaseConfig(): { url: string; serviceRoleKey: string } | n
 
 export function isSupabaseConfigured(): boolean {
   return getSupabaseConfig() !== null || getKvRestConfig() !== null;
+}
+
+export function getCloudStorageStatus(): { configured: boolean; provider: string } {
+  const hasKv = getKvRestConfig() !== null;
+  const hasSupa = getSupabaseConfig() !== null;
+  if (hasKv && hasSupa) return { configured: true, provider: "Upstash Redis KV + Supabase" };
+  if (hasKv) return { configured: true, provider: "Upstash Redis KV" };
+  if (hasSupa) return { configured: true, provider: "Supabase" };
+  return { configured: false, provider: "None (Temporary Serverless Memory)" };
 }
 
 function getHeaders(serviceRoleKey: string, extra?: Record<string, string>): Record<string, string> {

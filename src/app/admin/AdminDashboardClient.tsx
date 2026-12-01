@@ -330,6 +330,7 @@ interface AdminDashboardProps {
   initialSettings: SiteSettings;
   initialAdvertisements?: Advertisement[];
   initialAnalyticsRollups?: DailyAnalyticsRollup[];
+  cloudStorageStatus?: { configured: boolean; provider: string };
 }
 
 export function AdminDashboardClient({
@@ -348,6 +349,7 @@ export function AdminDashboardClient({
   initialSettings,
   initialAdvertisements = [],
   initialAnalyticsRollups = [],
+  cloudStorageStatus,
 }: AdminDashboardProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabId>("overview");
@@ -1142,6 +1144,31 @@ export function AdminDashboardClient({
             </button>
           </div>
         </div>
+
+        {cloudStorageStatus && !cloudStorageStatus.configured && (
+          <div
+            className="card"
+            style={{
+              padding: "14px 18px",
+              marginBottom: 18,
+              background: "#FFFBEB",
+              border: "1px solid #F59E0B",
+              borderLeft: "4px solid #D97706",
+              color: "#78350F",
+              fontSize: 13.5,
+              lineHeight: 1.55,
+            }}
+          >
+            <strong>Cloud Database Not Connected in Vercel:</strong> Neither Supabase (
+            <code>SUPABASE_URL</code> + <code>SUPABASE_SERVICE_ROLE_KEY</code>) nor Upstash Redis
+            KV (<code>KV_REST_API_URL</code> + <code>KV_REST_API_TOKEN</code>) is set in your
+            Vercel Environment Variables yet. Articles published from this dashboard are currently
+            saved only in temporary serverless memory and can disappear or show &ldquo;Article Not
+            Found&rdquo; after Vercel restarts. Connect a free <strong>Upstash Redis</strong> or{" "}
+            <strong>Supabase</strong> database in Vercel → <em>Storage</em> (then Redeploy) to make
+            every admin post permanent immediately.
+          </div>
+        )}
 
         {/* Navigation Tabs */}
         <div

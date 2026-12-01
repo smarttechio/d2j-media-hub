@@ -34,14 +34,41 @@ function resolveAbsoluteOgImageUrl(article: Article): string {
   return `${SITE_BASE_URL}${cleanPath}`;
 }
 
+async function resolvePublishedArticle(slug: string): Promise<Article | undefined> {
+  await ensureDbSynced();
+  const local = getPublishedArticleBySlug(slug);
+  if (local) return local;
+
+  // Cross-container fallback when cloud database is not yet configured on Vercel
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch(
+      `${SITE_BASE_URL}/api/admin?public=1&slug=${encodeURIComponent(slug)}&t=${Date.now()}`,
+      {
+        cache: "no-store",
+        signal: controller.signal,
+      }
+    ).finally(() => clearTimeout(timer));
+    if (res.ok) {
+      const data = (await res.json()) as { article?: Article | null };
+      if (data?.article && data.article.status === "Published") {
+        return data.article;
+      }
+    }
+  } catch {
+    // ignore fallback timeout/network errors
+  }
+  return undefined;
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ category: string; slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  await ensureDbSynced();
-  const article = getPublishedArticleBySlug(slug);
+  const article = await resolvePublishedArticle(slug);
   if (!article) {
     return {
       title: "Article Not Found | D2J Media Hub",
@@ -97,8 +124,7 @@ export default async function ArticleDetailPage({
   params: Promise<{ category: string; slug: string }>;
 }) {
   const { category, slug } = await params;
-  await ensureDbSynced();
-  const article = getPublishedArticleBySlug(slug);
+  const article = await resolvePublishedArticle(slug);
 
   const effectiveCatSlug = article?.category || category;
   const cat = getCategoryBySlug(effectiveCatSlug);

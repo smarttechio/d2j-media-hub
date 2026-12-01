@@ -11,6 +11,7 @@ import {
   createStaffInviteToken,
 } from '@/lib/auth';
 import { ensureDbSynced } from '@/lib/db';
+import { getCloudStorageStatus } from '@/lib/supabase';
 import { AdminDashboardClient } from './AdminDashboardClient';
 
 export const metadata: Metadata = {
@@ -65,6 +66,7 @@ export default async function AdminPage() {
       initialSettings={db.settings}
       initialAdvertisements={db.advertisements || []}
       initialAnalyticsRollups={db.analyticsRollups || []}
+      cloudStorageStatus={getCloudStorageStatus()}
     />
   );
 }

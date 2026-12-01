@@ -12,7 +12,22 @@ export async function GET(
 ) {
   const { slug } = await params;
   await ensureDbSynced();
-  const article = getPublishedArticleBySlug(slug);
+  let article = getPublishedArticleBySlug(slug);
+  if (!article) {
+    try {
+      const siteBase = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dpathtojannah.com").replace(/\/+$/, "");
+      const res = await fetch(
+        `${siteBase}/api/admin?public=1&slug=${encodeURIComponent(slug)}&t=${Date.now()}`,
+        { cache: "no-store" }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (data?.article) article = data.article;
+      }
+    } catch {
+      // ignore
+    }
+  }
   const imgSource = article ? getEffectiveFeaturedImage(article) : undefined;
 
   if (imgSource && imgSource.startsWith("data:image/")) {
