@@ -568,8 +568,9 @@ export function LiveArticleViewClient({
                           borderRadius: 12,
                           border: "1px solid var(--bd)",
                           display: "block",
-                          maxHeight: 520,
-                          objectFit: "cover",
+                          maxHeight: 560,
+                          objectFit: "contain",
+                          background: "var(--bg-2, #f5f3ec)",
                         }}
                       />
                       {block.imageCaption && <figcaption>{block.imageCaption}</figcaption>}
@@ -592,8 +593,9 @@ export function LiveArticleViewClient({
                             decoding="async"
                             style={{
                               width: "100%",
-                              aspectRatio: "4/3",
+                              aspectRatio: "4/4.6",
                               objectFit: "cover",
+                              objectPosition: "center 18%",
                               borderRadius: 10,
                               border: "1px solid var(--bd)",
                               display: "block",
@@ -611,8 +613,9 @@ export function LiveArticleViewClient({
                             decoding="async"
                             style={{
                               width: "100%",
-                              aspectRatio: "4/3",
+                              aspectRatio: "4/4.6",
                               objectFit: "cover",
+                              objectPosition: "center 18%",
                               borderRadius: 10,
                               border: "1px solid var(--bd)",
                               display: "block",
