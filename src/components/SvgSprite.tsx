@@ -69,7 +69,7 @@ export function SvgDefs() {
   );
 }
 
-function getYouTubeEmbedUrl(url: string): string | null {
+function getSocialVideoEmbedUrl(url: string): string | null {
   try {
     const u = new URL(url);
     if (u.hostname.includes("youtube.com") && u.searchParams.get("v")) {
@@ -80,6 +80,12 @@ function getYouTubeEmbedUrl(url: string): string | null {
     }
     if (u.hostname.includes("youtube.com") && u.pathname.startsWith("/embed/")) {
       return url;
+    }
+    if (
+      u.hostname.includes("facebook.com") ||
+      u.hostname.includes("fb.watch")
+    ) {
+      return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&t=0`;
     }
   } catch {
     // ignore
@@ -103,21 +109,22 @@ export function ArtIllustration({
   interactiveVideo?: boolean;
 }) {
   if (featuredVideo) {
-    const ytEmbed = getYouTubeEmbedUrl(featuredVideo);
-    if (ytEmbed && interactiveVideo) {
+    const embedUrl = getSocialVideoEmbedUrl(featuredVideo);
+    if (embedUrl && interactiveVideo) {
       return (
         <>
           <iframe
-            src={ytEmbed}
+            src={embedUrl}
             title={label}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share; accelerometer; gyroscope"
             allowFullScreen
+            style={{ border: "none", overflow: "hidden" }}
           />
           {!hideBadge && <em>Video report</em>}
         </>
       );
     }
-    if (!ytEmbed && interactiveVideo) {
+    if (!embedUrl && interactiveVideo) {
       return (
         <>
           <video
@@ -139,7 +146,7 @@ export function ArtIllustration({
         </>
       );
     }
-    if (!ytEmbed) {
+    if (!embedUrl) {
       return (
         <>
           <video src={featuredVideo} muted playsInline preload="metadata" />
