@@ -1,6 +1,50 @@
 {
   "articles": [
     {
+      "id": "art-netanyahu-era-ends-gadi-eisenkot-israel-pm-2026",
+      "slug": "breaking-benjamin-netanyahus-era-ends-as-gadi-eisenkot-elected-as-israel-prime-minister",
+      "title": "BREAKING: Benjamin Netanyahu’s Era Ends As Gadi Eisenkot Elected As Israel Prime Minister",
+      "summary": "Israeli lawmakers have voted to approve a new government led by former military chief Gadi Eisenkot, ending Benjamin Netanyahu's nearly 19-year tenure across three separate terms.",
+      "body": [
+        "The era of Benjamin Netanyahu has ended as Gadi Eisenkot has been elected as Israel Prime Minister.",
+        "Benjamin Netanyahu’s tenure ended after having served nearly 19 years in office across three separate tenures.",
+        "Israeli lawmakers voted to approve a new government led by former military chief Gadi Eisenkot, following weeks of coalition negotiations after October’s elections failed to produce a clear parliamentary majority.",
+        "Israel’s longest-serving prime minister now moves into the opposition.",
+        "Details later."
+      ],
+      "contentBlocks": [
+        {
+          "id": "blk-eisenkot-pm-1",
+          "type": "paragraph",
+          "text": "The era of Benjamin Netanyahu has ended as **Gadi Eisenkot** has been elected as Israel Prime Minister.\n\nBenjamin Netanyahu’s tenure ended after having served nearly 19 years in office across three separate tenures.\n\nIsraeli lawmakers voted to approve a new government led by former military chief Gadi Eisenkot, following weeks of coalition negotiations after October’s elections failed to produce a clear parliamentary majority.\n\nIsrael’s longest-serving prime minister now moves into the opposition.\n\n*Details later...*"
+        }
+      ],
+      "category": "news",
+      "tags": [
+        "International",
+        "Middle East",
+        "Israel",
+        "Breaking News"
+      ],
+      "authorId": "auth-1",
+      "authorName": "D-Path to Jannah Media Hub (DPTJ)",
+      "publishedAt": "2026-12-11",
+      "updatedAt": "2026-12-11",
+      "artTheme": "community",
+      "featuredImage": "/uploads/netanyahu-out-gadi-eisenkot-israel-pm.jpg",
+      "imageCaption": "Breaking News: Gadi Eisenkot elected as Israel's new Prime Minister as Benjamin Netanyahu moves into the opposition. Graphic credit: Roya News English.",
+      "verification": "V",
+      "sourceName": "Roya News English / International Wire",
+      "status": "Published",
+      "featured": true,
+      "breaking": true,
+      "views": 15,
+      "lastEditedBy": "D-Path to Jannah Super Admin",
+      "lastEditedById": "usr-admin",
+      "approvedBy": "D-Path to Jannah Super Admin",
+      "approvedById": "usr-admin"
+    },
+    {
       "id": "art-jamb-registrar-segun-aina-wounds-to-wings-lukman-raimi-2026",
       "slug": "new-jamb-registrar-professor-segun-aina-owes-nigerians-an-explanation-on-wounds-to-wings",
       "title": "NEW JAMB REGISTRAR, PROFESSOR SEGUN AINA OWES NIGERIANS AN EXPLANATION ON WOUNDS TO WINGS",
