@@ -105,8 +105,19 @@ export function CategoryListingClient({
         const r = await fetch(`/api/admin?public=1&t=${Date.now()}`, { cache: "no-store" });
         const data = r.ok ? await r.json() : null;
         if (!cancelled && data && Array.isArray(data.articles)) {
-          const filteredList = applyFilter(data.articles as Article[]);
-          if (filteredList.length > 0) setLiveArticles(filteredList);
+          if (data.cloudConfigured) {
+            const pubList = (data.articles as Article[])
+              .filter((a) => a.status === "Published" && a.verification !== "D")
+              .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : -1));
+            const filtered =
+              categorySlug === "all" || categorySlug === "news-all"
+                ? pubList
+                : pubList.filter((a) => a.category === categorySlug);
+            if (filtered.length > 0) setLiveArticles(filtered);
+          } else {
+            const filteredList = applyFilter(data.articles as Article[]);
+            if (filteredList.length > 0) setLiveArticles(filteredList);
+          }
         }
       } catch {
         // Keep initial server articles

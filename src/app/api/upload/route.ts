@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { getCurrentSession, hasPermission, canPublishContent } from '@/lib/auth';
 import { ensureDbSynced, writeDbAsync } from '@/lib/db';
-import { uploadToSupabaseStorage } from '@/lib/supabase';
+import { getSupabaseConfig, uploadToSupabaseStorage } from '@/lib/supabase';
 
 const ALLOWED_IMAGE_EXTS = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg'];
 const ALLOWED_VIDEO_EXTS = ['mp4', 'webm', 'ogg', 'mov', 'm4v'];
@@ -45,10 +45,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const maxBytes = isVideo ? 100 * 1024 * 1024 : 15 * 1024 * 1024;
+    const maxBytes = isVideo ? 4 * 1024 * 1024 : 4 * 1024 * 1024;
     if (file.size > maxBytes) {
       return NextResponse.json(
-        { error: `File exceeds maximum size (${isVideo ? '100 MB for video' : '15 MB for image'}).` },
+        {
+          error: isVideo
+            ? 'Direct video uploads are limited to 4 MB to keep hosting fast and prevent storage limits. Please upload longer videos to YouTube or Facebook and paste the video URL instead.'
+            : 'Image exceeds 4 MB limit after compression. Please choose a smaller image.',
+        },
         { status: 400 }
       );
     }
@@ -67,9 +71,20 @@ export async function POST(req: NextRequest) {
       file.type || (isVideo ? `video/${ext === 'mov' ? 'mp4' : ext}` : `image/${ext === 'jpg' ? 'jpeg' : ext}`);
 
     // 1. Prefer durable Supabase Object Storage (`d2j-media` bucket) when configured
+    const supaConfigured = getSupabaseConfig() !== null;
     let publicUrl = await uploadToSupabaseStorage(finalFilename, buffer, mime);
 
-    // 2. Fallback to local `public/uploads` (development) or base64 data URI (serverless fallback)
+    if (!publicUrl && supaConfigured) {
+      return NextResponse.json(
+        {
+          error:
+            'Supabase Storage upload failed. Please check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel Environment Variables (and ensure the key is the Service Role Secret key).',
+        },
+        { status: 500 }
+      );
+    }
+
+    // 2. Fallback to local `public/uploads` (development) or base64 data URI (only when Supabase is not configured)
     if (!publicUrl) {
       publicUrl = `/uploads/${finalFilename}`;
       try {

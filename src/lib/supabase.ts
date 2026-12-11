@@ -169,16 +169,16 @@ export async function saveStateToSupabase(
   const kvCfg = getKvRestConfig();
   if (kvCfg) {
     try {
-      const kvUrl = onlyIfEmpty
-        ? `${kvCfg.url}/set/d2j_cms_state_v1?NX=true`
-        : `${kvCfg.url}/set/d2j_cms_state_v1`;
-      const kvRes = await fetch(kvUrl, {
+      const kvCmd = onlyIfEmpty
+        ? ["SET", "d2j_cms_state_v1", JSON.stringify(data), "NX"]
+        : ["SET", "d2j_cms_state_v1", JSON.stringify(data)];
+      const kvRes = await fetch(kvCfg.url, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${kvCfg.token}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify(kvCmd),
       });
       savedToKv = kvRes.ok;
     } catch {
@@ -206,6 +206,7 @@ export async function saveStateToSupabase(
           apikey: cfg.serviceRoleKey,
           Authorization: `Bearer ${cfg.serviceRoleKey}`,
           "Content-Type": "application/json",
+          "cache-control": "0",
           "x-upsert": onlyIfEmpty ? "false" : "true",
         },
         body: JSON.stringify(data),
@@ -230,9 +231,9 @@ export async function saveStateToSupabase(
     // 3. Mirror relational tables in background
     void syncRelationalTables(cfg.url, cfg.serviceRoleKey, data, prefer);
 
-    return Boolean((storageUploadRes && storageUploadRes.ok) || (stateRes && stateRes.ok));
+    return Boolean(savedToKv || (storageUploadRes && storageUploadRes.ok) || (stateRes && stateRes.ok));
   } catch {
-    return false;
+    return savedToKv;
   }
 }
 
@@ -538,5 +539,37 @@ export async function uploadToSupabaseStorage(
     return `${cfg.url}/storage/v1/object/public/${bucket}/${encodeURIComponent(filename)}`;
   } catch {
     return null;
+  }
+}
+
+/**
+ * Deletes a previously uploaded file from Supabase Storage (`d2j-media`) when an article or ad is deleted
+ * so unused media files never fill up the bucket.
+ */
+export async function deleteFromSupabaseStorage(publicUrl?: string): Promise<boolean> {
+  if (!publicUrl) return false;
+  const cfg = getSupabaseConfig();
+  if (!cfg) return false;
+  const bucket = process.env.SUPABASE_STORAGE_BUCKET || "d2j-media";
+  const prefix = `${cfg.url}/storage/v1/object/public/${bucket}/`;
+  if (!publicUrl.startsWith(prefix)) return false;
+
+  const objectName = decodeURIComponent(publicUrl.slice(prefix.length).split("?")[0]);
+  if (!objectName || objectName === "cms-state-v1.json") return false;
+
+  try {
+    const res = await fetch(
+      `${cfg.url}/storage/v1/object/${bucket}/${encodeURIComponent(objectName)}`,
+      {
+        method: "DELETE",
+        headers: {
+          apikey: cfg.serviceRoleKey,
+          Authorization: `Bearer ${cfg.serviceRoleKey}`,
+        },
+      }
+    );
+    return res.ok;
+  } catch {
+    return false;
   }
 }

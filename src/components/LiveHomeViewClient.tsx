@@ -118,10 +118,14 @@ export function LiveHomeViewClient({
         const res = await fetch(`/api/admin?public=1&t=${Date.now()}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
-          const latestSnap = await readBrowserCmsSnap();
           if (!cancelled && Array.isArray(data.articles)) {
-            const merged = mergePublicArticlesWithSnap(data.articles, latestSnap);
-            if (merged.length > 0) setAllArticles(merged);
+            if (data.cloudConfigured) {
+              if (data.articles.length > 0) setAllArticles(data.articles);
+            } else {
+              const latestSnap = await readBrowserCmsSnap();
+              const merged = mergePublicArticlesWithSnap(data.articles, latestSnap);
+              if (merged.length > 0) setAllArticles(merged);
+            }
           }
           if (!cancelled && Array.isArray(data.opportunities) && data.opportunities.length > 0) {
             setOpportunities(data.opportunities);

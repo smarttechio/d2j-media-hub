@@ -21,6 +21,11 @@ import {
   DatabaseSchema,
 } from '@/lib/db';
 import {
+  getCloudStorageStatus,
+  isSupabaseConfigured,
+  deleteFromSupabaseStorage,
+} from '@/lib/supabase';
+import {
   getCurrentSession,
   hasPermission,
   canPublishContent,
@@ -163,6 +168,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json(
       {
         ok: true,
+        cloudConfigured: isSupabaseConfigured(),
         article: matchedArticle,
         articles: publishedArticles,
         comments: slug
@@ -214,6 +220,7 @@ export async function GET(req: NextRequest) {
 
   return NextResponse.json({
     session,
+    cloudStorageStatus: getCloudStorageStatus(),
     articles: db.articles,
     deletedArticleIds: db.deletedArticleIds || [],
     categories: db.categories,
@@ -838,6 +845,31 @@ export async function POST(req: NextRequest) {
       db.articles = db.articles.filter((a) => a.id !== payload.id);
 
       if (target) {
+        // Automatically free Supabase Storage space by removing orphaned images from this deleted article
+        const urlsToCheck = new Set<string>();
+        if (target.featuredImage) urlsToCheck.add(target.featuredImage);
+        if (Array.isArray(target.contentBlocks)) {
+          for (const blk of target.contentBlocks) {
+            if (blk.imageUrl) urlsToCheck.add(blk.imageUrl);
+            if (blk.secondImageUrl) urlsToCheck.add(blk.secondImageUrl);
+          }
+        }
+        const stillUsed = new Set<string>();
+        for (const other of db.articles) {
+          if (other.featuredImage) stillUsed.add(other.featuredImage);
+          if (Array.isArray(other.contentBlocks)) {
+            for (const blk of other.contentBlocks) {
+              if (blk.imageUrl) stillUsed.add(blk.imageUrl);
+              if (blk.secondImageUrl) stillUsed.add(blk.secondImageUrl);
+            }
+          }
+        }
+        for (const u of urlsToCheck) {
+          if (!stillUsed.has(u)) {
+            void deleteFromSupabaseStorage(u);
+          }
+        }
+
         appendActivityLog(db, session, {
           action: 'Deleted Article',
           targetType: 'article',

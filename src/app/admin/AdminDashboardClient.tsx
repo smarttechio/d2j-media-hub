@@ -468,40 +468,50 @@ export function AdminDashboardClient({
 
   useEffect(() => {
     let cancelled = false;
+    const cloudActive = Boolean(cloudStorageStatus?.configured);
     (async () => {
-      const snap = await readCmsLocalSnapshot();
-      if (!cancelled && (snap.savedArticles.length > 0 || snap.deletedArticleIds.length > 0)) {
-        setArticles((prev) => mergeArticlesWithSnapshot(prev, snap));
-        try {
-          const syncRes = await fetch("/api/admin", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "sync_cms_snapshot",
-              payload: {
-                savedArticles: snap.savedArticles,
-                deletedArticleIds: snap.deletedArticleIds,
-              },
-            }),
-          });
-          if (syncRes.ok) {
-            const syncData = await syncRes.json();
-            if (!cancelled && Array.isArray(syncData.articles)) {
-              setArticles(mergeArticlesWithSnapshot(syncData.articles, snap));
+      if (!cloudActive) {
+        const snap = await readCmsLocalSnapshot();
+        if (!cancelled && (snap.savedArticles.length > 0 || snap.deletedArticleIds.length > 0)) {
+          setArticles((prev) => mergeArticlesWithSnapshot(prev, snap));
+          try {
+            const syncRes = await fetch("/api/admin", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                action: "sync_cms_snapshot",
+                payload: {
+                  savedArticles: snap.savedArticles,
+                  deletedArticleIds: snap.deletedArticleIds,
+                },
+              }),
+            });
+            if (syncRes.ok) {
+              const syncData = await syncRes.json();
+              if (!cancelled && Array.isArray(syncData.articles)) {
+                setArticles(mergeArticlesWithSnapshot(syncData.articles, snap));
+              }
             }
+          } catch {
+            // Keep locally merged articles
           }
-        } catch {
-          // Keep locally merged articles
         }
       }
 
       try {
-        const r = await fetch("/api/admin");
+        const r = await fetch(`/api/admin?t=${Date.now()}`, { cache: "no-store" });
         const data = r.ok ? await r.json() : null;
         if (!data || cancelled) return;
-        const latestSnap = await readCmsLocalSnapshot();
+        const serverCloudActive = Boolean(data.cloudStorageStatus?.configured || cloudActive);
         if (Array.isArray(data.articles)) {
-          setArticles(mergeArticlesWithSnapshot(data.articles, latestSnap));
+          if (serverCloudActive) {
+            setArticles(data.articles);
+            // Clear legacy local snapshot so stale device cache can never overwrite authoritative cloud data
+            await writeCmsLocalSnapshot({ savedArticles: [], deletedArticleIds: [], updatedAt: Date.now() });
+          } else {
+            const latestSnap = await readCmsLocalSnapshot();
+            setArticles(mergeArticlesWithSnapshot(data.articles, latestSnap));
+          }
         }
         if (Array.isArray(data.categories)) setCategories(data.categories);
         if (Array.isArray(data.authors)) setAuthors(data.authors);
@@ -523,7 +533,7 @@ export function AdminDashboardClient({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [cloudStorageStatus?.configured]);
 
   async function apiAction(action: string, payload: Record<string, unknown>) {
     const res = await fetch("/api/admin", {
@@ -567,7 +577,12 @@ export function AdminDashboardClient({
   }
 
   async function compressImageIfNeeded(file: File): Promise<File> {
-    if (typeof window === "undefined" || !file.type.startsWith("image/") || file.type === "image/gif" || file.type === "image/svg+xml") {
+    if (
+      typeof window === "undefined" ||
+      !file.type.startsWith("image/") ||
+      file.type === "image/gif" ||
+      file.type === "image/svg+xml"
+    ) {
       return file;
     }
     return new Promise((resolve) => {
@@ -575,7 +590,7 @@ export function AdminDashboardClient({
       const objectUrl = URL.createObjectURL(file);
       img.onload = () => {
         URL.revokeObjectURL(objectUrl);
-        const maxDim = 1000;
+        const maxDim = 1200;
         let { width, height } = img;
         if (width > maxDim || height > maxDim) {
           if (width >= height) {
@@ -595,17 +610,28 @@ export function AdminDashboardClient({
           return;
         }
         ctx.drawImage(img, 0, 0, width, height);
+        const baseName = file.name.replace(/\.[^/.]+$/, "");
+        // Prefer WebP (40–60% smaller than JPEG at equal sharpness) with automatic JPEG fallback
         canvas.toBlob(
-          (blob) => {
-            if (!blob) {
-              resolve(file);
+          (webpBlob) => {
+            if (webpBlob && webpBlob.type === "image/webp" && webpBlob.size < file.size) {
+              resolve(new File([webpBlob], `${baseName}.webp`, { type: "image/webp" }));
               return;
             }
-            const baseName = file.name.replace(/\.[^/.]+$/, "");
-            resolve(new File([blob], `${baseName}.jpg`, { type: "image/jpeg" }));
+            canvas.toBlob(
+              (jpegBlob) => {
+                if (!jpegBlob) {
+                  resolve(file);
+                  return;
+                }
+                resolve(new File([jpegBlob], `${baseName}.jpg`, { type: "image/jpeg" }));
+              },
+              "image/jpeg",
+              0.78
+            );
           },
-          "image/jpeg",
-          0.74
+          "image/webp",
+          0.78
         );
       };
       img.onerror = () => {
@@ -831,7 +857,9 @@ export function AdminDashboardClient({
         (Array.isArray(data.articles)
           ? data.articles.find((a: Article) => a.title === cleanTitle)
           : undefined);
-      if (savedArt) {
+      if (data.persistedToCloud && Array.isArray(data.articles)) {
+        setArticles(data.articles);
+      } else if (savedArt) {
         const snap = await persistSavedArticleLocally(savedArt);
         setArticles(mergeArticlesWithSnapshot(data.articles || articles, snap));
       } else if (Array.isArray(data.articles)) {
@@ -840,9 +868,13 @@ export function AdminDashboardClient({
       }
       setEditingArticle(null);
       notify(
-        finalStatus === "Published"
-          ? `Article "${cleanTitle}" is now PUBLISHED live on the website!`
-          : `Article "${cleanTitle}" saved as ${finalStatus}.`
+        data.persistedToCloud
+          ? finalStatus === "Published"
+            ? `Article "${cleanTitle}" is now PUBLISHED permanently to the cloud database!`
+            : `Article "${cleanTitle}" saved permanently as ${finalStatus}.`
+          : finalStatus === "Published"
+          ? `Article "${cleanTitle}" saved to temporary server memory (connect Supabase in Vercel for permanent global publishing).`
+          : `Article "${cleanTitle}" saved locally as ${finalStatus}.`
       );
     } catch (err) {
       setEditorError(
@@ -861,7 +893,9 @@ export function AdminDashboardClient({
   async function handleArticleStatus(id: string, status: ArticleStatus) {
     try {
       const data = await apiAction("update_article_status", { id, status });
-      if (data.savedArticle) {
+      if (cloudStorageStatus?.configured && Array.isArray(data.articles)) {
+        setArticles(data.articles);
+      } else if (data.savedArticle) {
         const snap = await persistSavedArticleLocally(data.savedArticle);
         setArticles(mergeArticlesWithSnapshot(data.articles || articles, snap));
       } else {
@@ -882,11 +916,12 @@ export function AdminDashboardClient({
       return;
     }
     try {
-      const snap = await persistDeletedArticleLocally(id);
-      setArticles((prev) => mergeArticlesWithSnapshot(prev, snap));
       const data = await apiAction("delete_article", { id });
-      if (Array.isArray(data.articles)) {
-        setArticles(mergeArticlesWithSnapshot(data.articles, snap));
+      if (cloudStorageStatus?.configured && Array.isArray(data.articles)) {
+        setArticles(data.articles);
+      } else {
+        const snap = await persistDeletedArticleLocally(id);
+        setArticles(mergeArticlesWithSnapshot(data.articles || articles, snap));
       }
       if (editingArticle?.id === id) {
         setEditingArticle(null);
@@ -1144,6 +1179,32 @@ export function AdminDashboardClient({
             </button>
           </div>
         </div>
+
+        {cloudStorageStatus && cloudStorageStatus.configured && (
+          <div
+            className="card"
+            style={{
+              padding: "10px 16px",
+              marginBottom: 16,
+              background: "#ECFDF5",
+              border: "1px solid #10B981",
+              borderLeft: "4px solid #059669",
+              color: "#065F46",
+              fontSize: 13,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 10,
+              flexWrap: "wrap",
+            }}
+          >
+            <span>
+              <strong>Cloud Database Connected ({cloudStorageStatus.provider}):</strong> Every
+              article, edit, deletion, and compressed WebP image saves permanently across all phones
+              and PCs immediately.
+            </span>
+          </div>
+        )}
 
         {cloudStorageStatus && !cloudStorageStatus.configured && (
           <div
