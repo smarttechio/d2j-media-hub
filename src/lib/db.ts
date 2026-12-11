@@ -538,6 +538,55 @@ const DEMO_BODY = [
 
 const DEFAULT_ARTICLES: Article[] = [
   {
+    id: "art-israel-attacks-gaza-west-bank-eisenkot-government-2026",
+    slug: "israel-launches-deadly-attacks-in-gaza-west-bank-hours-after-eisenkot-takes-over-government",
+    title: "Israel Launches Deadly Attacks In Gaza, West Bank Hours After Eisenkot Takes Over Government",
+    summary:
+      "Israeli forces have killed at least three Palestinians and wounded several others in attacks across Gaza and the occupied West Bank, just hours after Gadi Eisenkot took over as Israel’s Prime Minister.",
+    body: [
+      "Israeli forces have killed at least three Palestinians and wounded several others in attacks across Gaza and the occupied West Bank, just hours after Gadi Eisenkot took over as Israel’s Prime Minister.",
+      "The renewed violence on Friday has raised concerns that the change in Israel’s political leadership may not bring an immediate improvement to the situation on the ground, as Palestinians continue to face deadly military attacks in both territories.",
+      "In the occupied West Bank, 22-year-old Munir Rami Qadah was shot dead near Ramallah, according to the Palestinian Ministry of Health.",
+      "Qadah was reportedly killed just hours after signing his marriage contract. The Palestinian news agency, Wafa, reported that Israeli troops had stormed the home of his in-laws.",
+      "Israeli forces also demolished the home of a Palestinian man who carried out a car-ramming attack in Bethlehem, while armed settlers from a newly established outpost reportedly attacked Palestinian civilians in two areas south and east of Hebron.",
+      "In Gaza, an air raid targeting a tent southeast of Gaza City killed two people, while a drone attack in the Old City seriously wounded at least one person.",
+      "Further attacks in Khan Younis reportedly wounded five people in a tent sheltering displaced Palestinians, while another drone strike caused additional casualties, according to an emergency services source cited by Al Jazeera.",
+      "Reporting from Gaza City, Al Jazeera correspondent Nour Khaled said artillery shelling, demolitions and gunfire were continuing in areas under Israeli control, indicating that the situation remained largely unchanged despite the change in government.",
+      "Meanwhile, Al Jazeera correspondent Ashraf Abu Amra, reporting from Deir el-Balah, said aid deliveries into Gaza had not noticeably improved.",
+      "Palestinian National Initiative Secretary-General Mustafa Barghouti expressed scepticism about the new Israeli administration, arguing that its programme was focused on managing the occupation rather than ending it.",
+      "Barghouti questioned Eisenkot over the reported settler attacks and the killing of Qadah, while insisting that any proposed peace initiative for Gaza would be meaningless without an immediate halt to Israeli bombardment.",
+      "The latest killings came a day after Israel’s parliament, the Knesset, voted 58 to 50 to approve the government led by Eisenkot, a former military chief who succeeded Benjamin Netanyahu.",
+      "The continued violence has intensified concerns among Palestinians over whether the change in Israel’s leadership would bring any meaningful improvement to the security and humanitarian situation in Gaza and the occupied West Bank.",
+    ],
+    contentBlocks: [
+      {
+        id: "blk-gaza-wb-eisenkot-1",
+        type: "paragraph",
+        text: "Israeli forces have killed at least three Palestinians and wounded several others in attacks across Gaza and the occupied West Bank, just hours after **Gadi Eisenkot** took over as Israel’s Prime Minister.\n\nThe renewed violence on Friday has raised concerns that the change in Israel’s political leadership may not bring an immediate improvement to the situation on the ground, as Palestinians continue to face deadly military attacks in both territories.\n\nIn the occupied West Bank, 22-year-old Munir Rami Qadah was shot dead near Ramallah, according to the Palestinian Ministry of Health.\n\nQadah was reportedly killed just hours after signing his marriage contract. The Palestinian news agency, *Wafa*, reported that Israeli troops had stormed the home of his in-laws.\n\nIsraeli forces also demolished the home of a Palestinian man who carried out a car-ramming attack in Bethlehem, while armed settlers from a newly established outpost reportedly attacked Palestinian civilians in two areas south and east of Hebron.\n\nIn Gaza, an air raid targeting a tent southeast of Gaza City killed two people, while a drone attack in the Old City seriously wounded at least one person.\n\nFurther attacks in Khan Younis reportedly wounded five people in a tent sheltering displaced Palestinians, while another drone strike caused additional casualties, according to an emergency services source cited by *Al Jazeera*.\n\nReporting from Gaza City, *Al Jazeera* correspondent Nour Khaled said artillery shelling, demolitions and gunfire were continuing in areas under Israeli control, indicating that the situation remained largely unchanged despite the change in government.\n\nMeanwhile, *Al Jazeera* correspondent Ashraf Abu Amra, reporting from Deir el-Balah, said aid deliveries into Gaza had not noticeably improved.\n\nPalestinian National Initiative Secretary-General Mustafa Barghouti expressed scepticism about the new Israeli administration, arguing that its programme was focused on managing the occupation rather than ending it.\n\nBarghouti questioned Eisenkot over the reported settler attacks and the killing of Qadah, while insisting that any proposed peace initiative for Gaza would be meaningless without an immediate halt to Israeli bombardment.\n\nThe latest killings came a day after Israel’s parliament, the Knesset, voted 58 to 50 to approve the government led by Eisenkot, a former military chief who succeeded Benjamin Netanyahu.\n\nThe continued violence has intensified concerns among Palestinians over whether the change in Israel’s leadership would bring any meaningful improvement to the security and humanitarian situation in Gaza and the occupied West Bank.",
+      },
+    ],
+    category: "news",
+    tags: ["International", "Gaza", "West Bank", "Palestine", "Middle East"],
+    authorId: "auth-1",
+    authorName: "D-Path to Jannah Media Hub (DPTJ)",
+    publishedAt: "2026-12-12",
+    updatedAt: "2026-12-12",
+    artTheme: "community",
+    featuredImage: "/uploads/gaza-west-bank-attacks-eisenkot-2026.jpg",
+    imageCaption:
+      "Palestinians and children survey destruction amid ongoing devastation and Israeli attacks in Gaza.",
+    verification: "V",
+    sourceName: "Al Jazeera / Wafa",
+    status: "Published",
+    featured: true,
+    breaking: true,
+    views: 12,
+    lastEditedBy: "D-Path to Jannah Super Admin",
+    lastEditedById: "usr-admin",
+    approvedBy: "D-Path to Jannah Super Admin",
+    approvedById: "usr-admin",
+  },
+  {
     id: "art-netanyahu-era-ends-gadi-eisenkot-israel-pm-2026",
     slug: "breaking-benjamin-netanyahus-era-ends-as-gadi-eisenkot-elected-as-israel-prime-minister",
     title: "BREAKING: Benjamin Netanyahu’s Era Ends As Gadi Eisenkot Elected As Israel Prime Minister",
@@ -3156,6 +3205,7 @@ function normalizeDatabaseSchema(parsed: DatabaseSchema): DatabaseSchema {
   }
   if (Array.isArray(parsed.articles)) {
     for (const seedId of [
+      "art-israel-attacks-gaza-west-bank-eisenkot-government-2026",
       "art-netanyahu-era-ends-gadi-eisenkot-israel-pm-2026",
       "art-jamb-registrar-segun-aina-wounds-to-wings-lukman-raimi-2026",
       "art-hon-iyepe-masterclass-debunking-misinformation-lukman-raimi-2026",
