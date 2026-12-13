@@ -1,45 +1,66 @@
 import type { DatabaseSchema } from "./db";
 
+function findEnvBySuffix(exactNames: string[], suffixes: string[]): string {
+  for (const name of exactNames) {
+    const val = (process.env[name] || "").trim();
+    if (val) return val;
+  }
+  for (const suffix of suffixes) {
+    for (const [k, v] of Object.entries(process.env)) {
+      if (k.endsWith(suffix) && v && v.trim()) {
+        return v.trim();
+      }
+    }
+  }
+  return "";
+}
+
 export function getKvRestConfig(): { url: string; token: string } | null {
-  const url = (
-    process.env.KV_REST_API_URL ||
-    process.env.UPSTASH_REDIS_REST_URL ||
-    process.env.VERCEL_KV_REST_API_URL ||
-    process.env.STORAGE_REST_API_URL ||
-    process.env.REDIS_REST_API_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const token = (
-    process.env.KV_REST_API_TOKEN ||
-    process.env.UPSTASH_REDIS_REST_TOKEN ||
-    process.env.VERCEL_KV_REST_API_TOKEN ||
-    process.env.STORAGE_REST_API_TOKEN ||
-    process.env.REDIS_REST_API_TOKEN ||
-    ""
-  ).trim();
+  const url = findEnvBySuffix(
+    [
+      "KV_REST_API_URL",
+      "UPSTASH_REDIS_REST_URL",
+      "VERCEL_KV_REST_API_URL",
+      "STORAGE_REST_API_URL",
+      "REDIS_REST_API_URL",
+    ],
+    ["_KV_REST_API_URL", "_REDIS_REST_API_URL", "KV_REST_API_URL", "UPSTASH_REDIS_REST_URL"]
+  ).replace(/\/+$/, "");
+  const token = findEnvBySuffix(
+    [
+      "KV_REST_API_TOKEN",
+      "UPSTASH_REDIS_REST_TOKEN",
+      "VERCEL_KV_REST_API_TOKEN",
+      "STORAGE_REST_API_TOKEN",
+      "REDIS_REST_API_TOKEN",
+    ],
+    ["_KV_REST_API_TOKEN", "_REDIS_REST_API_TOKEN", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_TOKEN"]
+  );
   if (!url || !token) return null;
   return { url, token };
 }
 
 export function getSupabaseConfig(): { url: string; serviceRoleKey: string } | null {
-  const url = (
-    process.env.SUPABASE_URL ||
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    ""
-  )
-    .trim()
-    .replace(/\/+$/, "");
-  const serviceRoleKey = (
-    process.env.SUPABASE_SERVICE_ROLE_KEY ||
-    process.env.SUPABASE_SECRET_KEY ||
-    process.env.SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY ||
-    ""
-  ).trim();
+  const url = findEnvBySuffix(
+    ["SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL"],
+    ["SUPABASE_URL"]
+  ).replace(/\/+$/, "");
+  const serviceRoleKey = findEnvBySuffix(
+    [
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SUPABASE_SECRET_KEY",
+      "SUPABASE_ANON_KEY",
+      "NEXT_PUBLIC_SUPABASE_ANON_KEY",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+      "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_DEFAULT_KEY",
+    ],
+    [
+      "SUPABASE_SERVICE_ROLE_KEY",
+      "SUPABASE_SECRET_KEY",
+      "SUPABASE_ANON_KEY",
+      "SUPABASE_PUBLISHABLE_KEY",
+    ]
+  );
 
   if (!url || !serviceRoleKey) {
     return null;
