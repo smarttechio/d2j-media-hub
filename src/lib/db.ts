@@ -522,6 +522,13 @@ const DEFAULT_AUTHORS: Author[] = [
     verifiedCredentials: "PhD, LL.M, MNIM — Educational Administrator & Lecturer",
   },
   {
+    id: "auth-abdulghanyy-animashaun",
+    name: "AbdulGhanyy Adeola Animashaun",
+    role: "Contributing Columnist & Public Affairs Analyst",
+    bio: "AbdulGhanyy Adeola Animashaun writes analytical opinion pieces and commentary on international affairs, governance, and Muslim community perspectives for D-Path to Jannah Media Hub.",
+    avatarInitials: "A",
+  },
+  {
     id: "auth-2",
     name: "Demo Author",
     role: "Staff Writer (Demo)",
@@ -537,6 +544,156 @@ const DEMO_BODY = [
 ];
 
 const DEFAULT_ARTICLES: Article[] = [
+  {
+    id: "art-such-is-life-truth-has-prevailed-animashaun-2026",
+    slug: "such-is-life-truth-has-prevailed",
+    title: "Such Is Life: Truth Has Prevailed",
+    summary:
+      "From prominence to political oblivion, Palestine has emerged as a defining issue in Benjamin Netanyahu’s political downfall — yet a change of faces in Tel Aviv means little without justice, self-determination, and an end to occupation.",
+    body: [
+      "From prominence to political oblivion, Palestine has emerged as a defining issue in Netanyahu’s political downfall. The once formidable and vociferous Prime Minister, alongside his political lieutenants, has been shown the exit door after losing the confidence of his people. For a leader who polarised his nation and presided over the devastation of an already volatile region, his departure may well be a case of good riddance to bad rubbish.",
+      "This development marks an inflection point in the future of the two-state solution, whereas a reduction in the intensity of violence is far from guaranteed.",
+      "Indeed, Netanyahu arguably represents a broader position within Israeli Zionist society. Whether under Netanyahu or Eisenkot, the fundamental question remains whether the Israeli political establishment is genuinely prepared to accept the existence of a sovereign Palestinian state. The prevailing political posture suggests otherwise. This means that it is not yet Uhuru for Palestinians or the wider Middle East. The rhetoric surrounding the purported Gaza Peace Plan, alongside persistent and unchecked settler violence, offers little assurance of a genuine commitment to peace.",
+      "The incoming government, built on a delicate coalition arrangement, has an opportunity to learn from Netanyahu’s disastrous political and diplomatic choices, which have increasingly isolated Israel from much of the international community. Whether the coalition agreement can withstand internal contradictions, sustain the government and restore public confidence remains to be seen. This herculean task requires a sober recognition of Israel’s international obligations and limitations, rather than the assumption that it can operate above international law and the legitimate concerns of other nations.",
+      "The significance of Netanyahu’s political downfall extends beyond the fortunes of an individual politician. It reinforces the enduring reality that power is never permanent, that sustained violence ultimately breeds resentment and political unpopularity, and that peace is a symbiotic undertaking. No nation can indefinitely obstruct the aspirations and development of its neighbours while expecting to enjoy lasting security and prosperity itself. Netanyahu’s reluctance to relinquish power, even in the face of growing rejection, reflects the bitterness of a political leader whose authority was increasingly challenged by the very people he claimed to protect. After boasting about redrawing the regional map, he ultimately found himself pushed out of the political picture.",
+      "Gadi Eisenkot, as the new Prime Minister, must therefore demonstrate a genuine commitment to peaceful coexistence if his administration is to leave a meaningful legacy. He faces the difficult task of distancing the country from Netanyahu’s political excesses, maintaining the fragile coalition arrangement and rebuilding public trust, both at home and abroad. However, serious questions remain about the extent to which his personal experiences and political convictions will shape his approach to Gaza and the West Bank. Having lost his son in the Gaza offensive, can he rise above the emotional and ideological burden of that tragedy to embrace a political settlement that allows Palestinians to live with dignity, freedom and security? That remains one of the defining tests of his leadership.",
+      "Undoubtedly, one of the fundamental obstacles to lasting peace in the Middle East is the Zionist supremacy ideology and mindset: a worldview rooted in domination, territorial control, exclusion and the politics of divide, rule and conquer. Such a mindset is inherently incompatible with sustainable coexistence. The international community has increasingly become more conscious of the consequences of this ideology, and Israel must now confront a difficult choice: comply or contend. To comply with and embrace the principles of equality, accountability and peaceful coexistence, or continue to contend with mounting diplomatic, political and moral resistance.",
+      "With the departure of the far-right political establishment, the critical question is: what comes next for the occupying power and the occupied territories? It is important to recognise that the wider regional question extends beyond Gaza and the West Bank. It encompasses the unresolved territorial and political disputes involving Lebanon and Syria, as well as the questionable positions of some regional governments whose political dependence on foreign powers often comes at the expense of their own people and regional solidarity.",
+      "Ultimately, a change in political leadership will mean little if it does not produce a fundamental change in political direction. Palestine does not merely need a change of faces in Tel Aviv; they need freedom, justice, self-determination and the right to exist in a sovereign state. The wider Middle East equally deserves an end to occupation, external domination and perpetual conflict.",
+      "History has repeatedly demonstrated that military superiority cannot guarantee political legitimacy, occupation cannot produce enduring peace, and no nation can secure its future by permanently denying another people the right to theirs.",
+    ],
+    contentBlocks: [
+      {
+        id: "blk-animashaun-truth-1",
+        type: "paragraph",
+        text: "From prominence to political oblivion, Palestine has emerged as a defining issue in Netanyahu’s political downfall. The once formidable and vociferous Prime Minister, alongside his political lieutenants, has been shown the exit door after losing the confidence of his people. For a leader who polarised his nation and presided over the devastation of an already volatile region, his departure may well be a case of good riddance to bad rubbish.\n\nThis development marks an inflection point in the future of the two-state solution, whereas a reduction in the intensity of violence is far from guaranteed.\n\nIndeed, Netanyahu arguably represents a broader position within Israeli Zionist society. Whether under Netanyahu or Eisenkot, the fundamental question remains whether the Israeli political establishment is genuinely prepared to accept the existence of a sovereign Palestinian state. The prevailing political posture suggests otherwise. This means that it is not yet Uhuru for Palestinians or the wider Middle East. The rhetoric surrounding the purported Gaza Peace Plan, alongside persistent and unchecked settler violence, offers little assurance of a genuine commitment to peace.\n\nThe incoming government, built on a delicate coalition arrangement, has an opportunity to learn from Netanyahu’s disastrous political and diplomatic choices, which have increasingly isolated Israel from much of the international community. Whether the coalition agreement can withstand internal contradictions, sustain the government and restore public confidence remains to be seen. This herculean task requires a sober recognition of Israel’s international obligations and limitations, rather than the assumption that it can operate above international law and the legitimate concerns of other nations.\n\nThe significance of Netanyahu’s political downfall extends beyond the fortunes of an individual politician. It reinforces the enduring reality that power is never permanent, that sustained violence ultimately breeds resentment and political unpopularity, and that peace is a symbiotic undertaking. No nation can indefinitely obstruct the aspirations and development of its neighbours while expecting to enjoy lasting security and prosperity itself. Netanyahu’s reluctance to relinquish power, even in the face of growing rejection, reflects the bitterness of a political leader whose authority was increasingly challenged by the very people he claimed to protect. After boasting about redrawing the regional map, he ultimately found himself pushed out of the political picture.\n\nGadi Eisenkot, as the new Prime Minister, must therefore demonstrate a genuine commitment to peaceful coexistence if his administration is to leave a meaningful legacy. He faces the difficult task of distancing the country from Netanyahu’s political excesses, maintaining the fragile coalition arrangement and rebuilding public trust, both at home and abroad. However, serious questions remain about the extent to which his personal experiences and political convictions will shape his approach to Gaza and the West Bank. Having lost his son in the Gaza offensive, can he rise above the emotional and ideological burden of that tragedy to embrace a political settlement that allows Palestinians to live with dignity, freedom and security? That remains one of the defining tests of his leadership.\n\nUndoubtedly, one of the fundamental obstacles to lasting peace in the Middle East is the Zionist supremacy ideology and mindset: a worldview rooted in domination, territorial control, exclusion and the politics of divide, rule and conquer. Such a mindset is inherently incompatible with sustainable coexistence. The international community has increasingly become more conscious of the consequences of this ideology, and Israel must now confront a difficult choice: comply or contend. To comply with and embrace the principles of equality, accountability and peaceful coexistence, or continue to contend with mounting diplomatic, political and moral resistance.\n\nWith the departure of the far-right political establishment, the critical question is: what comes next for the occupying power and the occupied territories? It is important to recognise that the wider regional question extends beyond Gaza and the West Bank. It encompasses the unresolved territorial and political disputes involving Lebanon and Syria, as well as the questionable positions of some regional governments whose political dependence on foreign powers often comes at the expense of their own people and regional solidarity.\n\nUltimately, a change in political leadership will mean little if it does not produce a fundamental change in political direction. Palestine does not merely need a change of faces in Tel Aviv; they need freedom, justice, self-determination and the right to exist in a sovereign state. The wider Middle East equally deserves an end to occupation, external domination and perpetual conflict.\n\nHistory has repeatedly demonstrated that military superiority cannot guarantee political legitimacy, occupation cannot produce enduring peace, and no nation can secure its future by permanently denying another people the right to theirs.\n\n*Written by AbdulGhanyy Adeola Animashaun for publication on D-Path to Jannah Media Hub.*",
+      },
+    ],
+    category: "opinion",
+    tags: [
+      "Opinion",
+      "International",
+      "Palestine",
+      "Gaza",
+      "Middle East",
+      "Netanyahu",
+      "Gadi Eisenkot",
+    ],
+    authorId: "auth-abdulghanyy-animashaun",
+    authorName: "AbdulGhanyy Adeola Animashaun",
+    publishedAt: "2026-12-13",
+    updatedAt: "2026-12-13",
+    artTheme: "community",
+    featuredImage: "/uploads/palestine-flag-truth-has-prevailed.jpg",
+    imageCaption:
+      "Palestinian youths raise the Palestinian flag over rubble — a symbol of resilience and the enduring call for justice and self-determination.",
+    verification: "V",
+    sourceName: "D-Path to Jannah Media Hub Opinion Desk",
+    status: "Published",
+    featured: true,
+    views: 14,
+    lastEditedBy: "D-Path to Jannah Super Admin",
+    lastEditedById: "usr-admin",
+    approvedBy: "D-Path to Jannah Super Admin",
+    approvedById: "usr-admin",
+  },
+  {
+    id: "art-great-ife-anthem-oau-50th-convocation-olasupo-ojo-2026",
+    slug: "there-is-only-one-great-ife-in-the-universe-the-story-of-the-iconic-anthem-that-has-become-the-soul-of-oau",
+    title: "THERE IS ONLY ONE GREAT IFE IN THE UNIVERSE: THE STORY OF THE ICONIC ANTHEM THAT HAS BECOME THE SOUL OF OAU",
+    summary:
+      "From a Law student's expression of gratitude in 1992 to a cherished university tradition, the Great Ife Anthem composed by Barrister Olasupo Ojo continues to unite generations as Obafemi Awolowo University marks its 50th Convocation.",
+    body: [
+      "From a Law student's expression of gratitude in 1992 to a cherished university tradition, the Great Ife Anthem continues to unite generations and celebrate the distinctive spirit of Obafemi Awolowo University.",
+      "\"There is only one Great Ife in the universe; another Great Ife is a counterfeit!\"",
+      "Few university declarations command the enthusiasm, pride and collective energy that accompany these words whenever the Great Ife Anthem is rendered.",
+      "At Obafemi Awolowo University (OAU), Ile-Ife, the declaration is more than a memorable line in a university song. It is an expression of identity, belonging, shared history and an enduring affection for an institution that has shaped generations of students.",
+      "During the recently concluded 50th Convocation of Obafemi Awolowo University, the familiar anthem was rendered at different moments of the celebrations, once again bringing to life the unmistakable spirit of Great Ife.",
+      "As graduating students, alumni, lecturers and other members of the university community joined in the celebrations, the anthem provided a familiar connection between generations. Its powerful words and characteristic delivery reminded everyone that being a Great Ife is an identity many continue to carry with pride long after leaving the university.",
+      "But behind this remarkable tradition is the story of an alumnus whose affection for his university inspired him to create something he hoped would outlive him.",
+      "A lasting gift from a Great Ife: The story of Barrister Olasupo Ojo",
+      "The Great Ife Anthem is attributed to Barrister Olasupo Ojo, an alumnus of Obafemi Awolowo University who studied Law.",
+      "Accounts of the anthem's origin place its composition in June 1992, during Ojo's final year at the university. The date and location commonly associated with the composition are Friday, 19 June 1992, at the Hezekiah Oluwasanmi Library.",
+      "It is a particularly fitting setting for the creation of a composition that would eventually become one of the most recognisable expressions of the university's identity.",
+      "Reflecting on his relationship with Great Ife and the inspiration behind the anthem, Ojo explained that his university experience had left an indelible impression on him. He described Great Ife as an institution that breeds greatness in those who pass through it.",
+      "In a statement attributed to him, he said: \"This is a beautiful piece that only a Great Ife like you can author. Great Ife breeds greatness in all that passes through it. I passed through Great Ife, and I love every second I spent there as a law student. In appreciation, I decided to leave something that will outlive me. Hence, I, OLASUPO OJO, composed the GREAT IFE ANTHEM in 1992, my final year in the University.\"",
+      "He further expressed his delight at seeing the anthem rendered passionately at different occasions, including conferences, meetings, matriculations, convocations, congresses and wedding receptions of former Great Ife students.",
+      "His statement concluded with a declaration that captures the depth of his attachment to the institution: \"Greatness has no other symbol than GREAT IFE!\"",
+      "What began as an alumnus's expression of gratitude has become a cherished tradition that continues to resonate across generations of the university community.",
+      "More than a song: The energy, the passion and the Great Ife spirit",
+      "One of the most remarkable things about the Great Ife Anthem is not merely its lyrics, but the passion with which it is rendered.",
+      "Whenever the opportunity arises, students and alumni often rise to their feet, with clenched right fists raised in solidarity, as they sing. The atmosphere becomes electric, with enthusiasm that is difficult to explain to anyone who has not experienced it.",
+      "The anthem is not usually approached as an ordinary ceremonial performance. It is an occasion for collective expression, with participants singing with conviction, energy and unmistakable pride.",
+      "For many, the experience brings back memories of undergraduate days, friendships, campus activities, intellectual encounters, student gatherings and the unique atmosphere of life at Great Ife.",
+      "Its appeal cuts across graduating sets and generations. Whether one graduated decades ago or is only just completing a degree, the familiar words provide an immediate connection to a shared identity.",
+      "The message behind the words",
+      "Beyond its energetic delivery, the Great Ife Anthem carries themes that reflect the university's intellectual, cultural and activist traditions.",
+      "It opens with a celebration of the university's campus: Great Ife, Great Ife / Africa's most beautiful campus. It then calls for consciousness, vigilance and progress: Conscious, Vigilant, Progressive.",
+      "One of its most striking lines is: Aluta against all oppression. The reference to Aluta evokes the tradition of struggle, solidarity and collective action associated with student activism. It expresses the determination to stand against oppression and work towards the common good.",
+      "The anthem also celebrates the broader university experience through its reference to learning, culture, sports and struggle: Forward ever, backward never / For learning and culture / Sports and struggle.",
+      "It concludes with an expression of affection and the unforgettable declaration: Great Ife, GREAT! / I love you / There is only one Great Ife in the universe / Another Great Ife is a counterfeit.",
+      "These words have become part of the shared vocabulary of the Great Ife community, carrying a message of pride, solidarity and institutional belonging.",
+      "Fifty convocations, one enduring tradition",
+      "The 50th Convocation provided another memorable opportunity to witness the enduring place of the anthem in OAU's institutional culture.",
+      "A university's history is not defined only by its buildings, academic programmes, research achievements and graduating classes. Its traditions, shared experiences and cultural expressions also contribute to the identity it passes from one generation to another.",
+      "The Great Ife Anthem is one such tradition. For the thousands who have passed through the university, it represents more than the years spent pursuing academic qualifications. It recalls an experience, a community and an identity that remain meaningful long after graduation.",
+      "The fact that the anthem continues to be rendered passionately at university ceremonies and alumni gatherings is a testament to the enduring connection many people maintain with their alma mater.",
+      "A legacy that continues to speak",
+      "The story of Barrister Olasupo Ojo is a reminder that lasting contributions to an institution can take many forms.",
+      "Some leave behind buildings, others establish scholarships, create opportunities or make contributions through professional service. Ojo's contribution, as the anthem's attributed composer, took the form of a song inspired by gratitude and affection for his university.",
+      "He reportedly wanted to leave something that would outlive him. More than three decades later, the composition continues to be sung, celebrated and passed on to new generations of Great Ifes.",
+      "Perhaps this is the most remarkable aspect of the story: a student's expression of appreciation has grown into a tradition that connects thousands of people through a shared declaration of identity.",
+      "As Obafemi Awolowo University celebrates its 50th Convocation and looks towards the future, the anthem remains a familiar reminder of its distinctive heritage.",
+      "And whenever the occasion calls for it, generations of Great Ifes will continue to rise, raise their fists and declare with unmistakable enthusiasm: THERE IS ONLY ONE GREAT IFE IN THE UNIVERSE; ANOTHER GREAT IFE IS A COUNTERFEIT! GREAT IFE! GREAT!! GREAT!!! GREAT!!!! GRRRREEEEAAAAATTTTT!!!",
+      "Congratulations to Obafemi Awolowo University on its 50th Convocation. And to Barrister Olasupo Ojo, whose composition has become an enduring part of the Great Ife story, your gift continues to live on.",
+    ],
+    contentBlocks: [
+      {
+        id: "blk-great-ife-1",
+        type: "paragraph",
+        text: "*From a Law student's expression of gratitude in 1992 to a cherished university tradition, the Great Ife Anthem continues to unite generations and celebrate the distinctive spirit of Obafemi Awolowo University.*\n\n> “There is only one Great Ife in the universe; another Great Ife is a counterfeit!”\n\nFew university declarations command the enthusiasm, pride and collective energy that accompany these words whenever the Great Ife Anthem is rendered.\n\nAt Obafemi Awolowo University (OAU), Ile-Ife, the declaration is more than a memorable line in a university song. It is an expression of identity, belonging, shared history and an enduring affection for an institution that has shaped generations of students.\n\nDuring the recently concluded **50th Convocation** of Obafemi Awolowo University, the familiar anthem was rendered at different moments of the celebrations, once again bringing to life the unmistakable spirit of Great Ife.\n\nAs graduating students, alumni, lecturers and other members of the university community joined in the celebrations, the anthem provided a familiar connection between generations. Its powerful words and characteristic delivery reminded everyone that being a Great Ife is an identity many continue to carry with pride long after leaving the university.\n\nBut behind this remarkable tradition is the story of an alumnus whose affection for his university inspired him to create something he hoped would outlive him.",
+      },
+      {
+        id: "blk-great-ife-video",
+        type: "video",
+        videoUrl: "https://www.facebook.com/share/r/1A54j4ybRR/",
+        imageCaption:
+          "Watch: Great Ife Anthem rendered with signature energy and pride at Obafemi Awolowo University.",
+      },
+      {
+        id: "blk-great-ife-2",
+        type: "paragraph",
+        text: "## A lasting gift from a Great Ife: The story of Barrister Olasupo Ojo\n\nThe Great Ife Anthem is attributed to **Barrister Olasupo Ojo**, an alumnus of Obafemi Awolowo University who studied Law.\n\nAccounts of the anthem's origin place its composition in June 1992, during Ojo's final year at the university. The date and location commonly associated with the composition are Friday, 19 June 1992, at the Hezekiah Oluwasanmi Library.\n\nIt is a particularly fitting setting for the creation of a composition that would eventually become one of the most recognisable expressions of the university's identity.\n\nReflecting on his relationship with Great Ife and the inspiration behind the anthem, Ojo explained that his university experience had left an indelible impression on him. He described Great Ife as an institution that breeds greatness in those who pass through it.\n\nIn a statement attributed to him, he said:\n\n> “This is a beautiful piece that only a Great Ife like you can author. Great Ife breeds greatness in all that passes through it. I passed through Great Ife, and I love every second I spent there as a law student. In appreciation, I decided to leave something that will outlive me. Hence, I, OLASUPO OJO, composed the GREAT IFE ANTHEM in 1992, my final year in the University.”\n\nHe further expressed his delight at seeing the anthem rendered passionately at different occasions, including conferences, meetings, matriculations, convocations, congresses and wedding receptions of former Great Ife students.\n\nHis statement concluded with a declaration that captures the depth of his attachment to the institution:\n\n> “Greatness has no other symbol than GREAT IFE!”\n\nWhat began as an alumnus's expression of gratitude has become a cherished tradition that continues to resonate across generations of the university community.\n\n## More than a song: The energy, the passion and the Great Ife spirit\n\nOne of the most remarkable things about the Great Ife Anthem is not merely its lyrics, but the passion with which it is rendered.\n\nWhenever the opportunity arises, students and alumni often rise to their feet, with clenched right fists raised in solidarity, as they sing. The atmosphere becomes electric, with enthusiasm that is difficult to explain to anyone who has not experienced it.\n\nThe anthem is not usually approached as an ordinary ceremonial performance. It is an occasion for collective expression, with participants singing with conviction, energy and unmistakable pride.\n\nFor many, the experience brings back memories of undergraduate days, friendships, campus activities, intellectual encounters, student gatherings and the unique atmosphere of life at Great Ife.\n\nIts appeal cuts across graduating sets and generations. Whether one graduated decades ago or is only just completing a degree, the familiar words provide an immediate connection to a shared identity.\n\n## The message behind the words\n\nBeyond its energetic delivery, the Great Ife Anthem carries themes that reflect the university's intellectual, cultural and activist traditions.\n\nIt opens with a celebration of the university's campus:\n\n> *Great Ife, Great Ife*\n> *Africa's most beautiful campus*\n\nIt then calls for consciousness, vigilance and progress:\n\n> *Conscious, Vigilant, Progressive*\n\nOne of its most striking lines is:\n\n> *Aluta against all oppression*\n\nThe reference to *Aluta* evokes the tradition of struggle, solidarity and collective action associated with student activism. It expresses the determination to stand against oppression and work towards the common good.\n\nThe anthem also celebrates the broader university experience through its reference to learning, culture, sports and struggle:\n\n> *Forward ever, backward never*\n> *For learning and culture*\n> *Sports and struggle*\n\nIt concludes with an expression of affection and the unforgettable declaration:\n\n> *Great Ife, GREAT!*\n> *I love you*\n> *There is only one Great Ife in the universe*\n> *Another Great Ife is a counterfeit.*\n\nThese words have become part of the shared vocabulary of the Great Ife community, carrying a message of pride, solidarity and institutional belonging.\n\n## Fifty convocations, one enduring tradition\n\nThe 50th Convocation provided another memorable opportunity to witness the enduring place of the anthem in OAU's institutional culture.\n\nA university's history is not defined only by its buildings, academic programmes, research achievements and graduating classes. Its traditions, shared experiences and cultural expressions also contribute to the identity it passes from one generation to another.\n\nThe Great Ife Anthem is one such tradition.\n\nFor the thousands who have passed through the university, it represents more than the years spent pursuing academic qualifications. It recalls an experience, a community and an identity that remain meaningful long after graduation.\n\nThe fact that the anthem continues to be rendered passionately at university ceremonies and alumni gatherings is a testament to the enduring connection many people maintain with their alma mater.\n\n## A legacy that continues to speak\n\nThe story of Barrister Olasupo Ojo is a reminder that lasting contributions to an institution can take many forms.\n\nSome leave behind buildings, others establish scholarships, create opportunities or make contributions through professional service. Ojo's contribution, as the anthem's attributed composer, took the form of a song inspired by gratitude and affection for his university.\n\nHe reportedly wanted to leave something that would outlive him. More than three decades later, the composition continues to be sung, celebrated and passed on to new generations of Great Ifes.\n\nPerhaps this is the most remarkable aspect of the story: a student's expression of appreciation has grown into a tradition that connects thousands of people through a shared declaration of identity.\n\nAs Obafemi Awolowo University celebrates its 50th Convocation and looks towards the future, the anthem remains a familiar reminder of its distinctive heritage.\n\nAnd whenever the occasion calls for it, generations of Great Ifes will continue to rise, raise their fists and declare with unmistakable enthusiasm:\n\n**THERE IS ONLY ONE GREAT IFE IN THE UNIVERSE; ANOTHER GREAT IFE IS A COUNTERFEIT!**\n\n**GREAT IFE! GREAT!! GREAT!!! GREAT!!!! GRRRREEEEAAAAATTTTT!!!**\n\nCongratulations to Obafemi Awolowo University on its 50th Convocation. And to Barrister Olasupo Ojo, whose composition has become an enduring part of the Great Ife story, your gift continues to live on.\n\n[Watch the Great Ife Anthem Reel on Facebook](https://www.facebook.com/share/r/1A54j4ybRR/)",
+      },
+    ],
+    category: "campus",
+    tags: [
+      "Campus News",
+      "OAU Ile-Ife",
+      "Great Ife",
+      "50th Convocation",
+      "Student Voices",
+      "Nigeria",
+    ],
+    authorId: "auth-1",
+    authorName: "D-Path to Jannah News",
+    publishedAt: "2026-12-13",
+    updatedAt: "2026-12-13",
+    artTheme: "campus",
+    featuredImage: "/uploads/oau-great-ife-main-gate.jpg",
+    imageCaption:
+      "The iconic Main Gate of Obafemi Awolowo University (OAU), Ile-Ife — home of Great Ife, Africa's most beautiful campus.",
+    verification: "V",
+    sourceName: "D-Path to Jannah News / Facebook Reel",
+    sourceUrl: "https://www.facebook.com/share/r/1A54j4ybRR/",
+    status: "Published",
+    featured: true,
+    views: 21,
+    lastEditedBy: "D-Path to Jannah Super Admin",
+    lastEditedById: "usr-admin",
+    approvedBy: "D-Path to Jannah Super Admin",
+    approvedById: "usr-admin",
+  },
   {
     id: "art-israel-attacks-gaza-west-bank-eisenkot-government-2026",
     slug: "israel-launches-deadly-attacks-in-gaza-west-bank-hours-after-eisenkot-takes-over-government",
@@ -3198,13 +3355,17 @@ function normalizeDatabaseSchema(parsed: DatabaseSchema): DatabaseSchema {
     parsed.deletedArticleIds = [];
   }
   if (Array.isArray(parsed.authors)) {
-    const lukmanAuthor = DEFAULT_AUTHORS.find((a) => a.id === "auth-lukman-raimi");
-    if (lukmanAuthor && !parsed.authors.some((a) => a.id === "auth-lukman-raimi")) {
-      parsed.authors.push({ ...lukmanAuthor });
+    for (const authId of ["auth-lukman-raimi", "auth-abdulghanyy-animashaun"]) {
+      const seedAuth = DEFAULT_AUTHORS.find((a) => a.id === authId);
+      if (seedAuth && !parsed.authors.some((a) => a.id === authId)) {
+        parsed.authors.push({ ...seedAuth });
+      }
     }
   }
   if (Array.isArray(parsed.articles)) {
     for (const seedId of [
+      "art-such-is-life-truth-has-prevailed-animashaun-2026",
+      "art-great-ife-anthem-oau-50th-convocation-olasupo-ojo-2026",
       "art-israel-attacks-gaza-west-bank-eisenkot-government-2026",
       "art-netanyahu-era-ends-gadi-eisenkot-israel-pm-2026",
       "art-jamb-registrar-segun-aina-wounds-to-wings-lukman-raimi-2026",
